@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Я и интернет: опросник для родителей</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #f0f5fb 0%, #e6eefa 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 30px 15px;
+            line-height: 1.5;
+            color: #1a2b3e;
+        }
+        .quiz-container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 25px 45px -12px rgba(18, 52, 77, 0.25), 0 4px 12px rgba(0, 20, 40, 0.1);
+            padding: 35px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #10345e;
+            letter-spacing: -0.3px;
+        }
+        h1 span {
+            background: #f5b042;
+            font-size: 1.9rem;
+            padding: 8px 14px;
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #b46f1a;
+            color: white;
+        }
+        .subhead {
+            font-size: 1.15rem;
+            color: #2c4c6e;
+            margin-bottom: 32px;
+            padding-left: 10px;
+            border-left: 5px solid #6fa3d9;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            background: rgba(111, 163, 217, 0.1);
+            border-radius: 0 20px 20px 0;
+        }
+        .part {
+            background: white;
+            border-radius: 36px;
+            padding: 28px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 18px -8px rgba(35, 55, 80, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .part-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1f4970;
+            border-bottom: 2px dashed #c0d9f0;
+            padding-bottom: 15px;
+        }
+        .part-header span {
+            background: #dbeafe;
+            border-radius: 60px;
+            padding: 8px 18px;
+            font-size: 1.2rem;
+            color: #10345e;
+        }
+        .question-card {
+            background: #f6faff;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin-bottom: 22px;
+            border: 1px solid white;
+            box-shadow: 0 5px 0 #c1d6ed;
+        }
+        .q-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #1c3f5c;
+        }
+        .q-title .q-num {
+            background: #2f5e9c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: 1px solid #deecfd;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+        .option-item:hover {
+            background: #e3f0ff;
+            border-color: #8cb9f0;
+            transform: scale(1.01);
+        }
+        .option-item input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #9bb9da;
+            border-radius: 22px;
+            margin: 0;
+            transition: 0.1s;
+            background: white;
+        }
+        .option-item input[type="radio"]:checked {
+            border: 7px solid #2f5e9c;
+            background: white;
+        }
+        .option-text {
+            font-size: 1.05rem;
+            color: #1e3b55;
+            font-weight: 500;
+        }
+        .badge {
+            background: #ffeacb;
+            color: #a15504;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-left: 10px;
+            letter-spacing: 0.2px;
+        }
+        .case-block {
+            background: #f4f2fe;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin-bottom: 28px;
+            border-left: 8px solid #7c9ed6;
+        }
+        .case-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #233b59;
+        }
+        .case-desc {
+            background: #e9eefe;
+            padding: 12px 18px;
+            border-radius: 24px;
+            margin: 15px 0 12px;
+            font-style: italic;
+            border: 1px dashed #7fa9d0;
+        }
+        .btn-reveal {
+            background: #f3f7ff;
+            border: 2px solid #a2c2e9;
+            color: #1b4982;
+            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            box-shadow: 0 3px 0 #b3c9e5;
+        }
+        .btn-reveal:hover {
+            background: #d5e6ff;
+            border-color: #618bcb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #9bb7dd;
+        }
+        .result-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 25px 0 15px;
+        }
+        .type-card {
+            flex: 1 1 180px;
+            background: #ecf3fc;
+            border-radius: 28px;
+            padding: 18px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 5px 0 #b7cfec;
+        }
+        .type-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .type-card p {
+            font-size: 0.95rem;
+            color: #1f3f5c;
+        }
+        .type-card.strand { background: #fff2db; }
+        .type-card.observer { background: #e1f0fa; }
+        .type-card.mentor { background: #ddeadf; }
+
+        .checklist {
+            background: #c1dbbd;
+            border-radius: 28px;
+            padding: 25px;
+            margin-top: 30px;
+            color: #1f4524;
+            box-shadow: 0 10px 0 #7c9f77;
+            border: 1px solid #edffe9;
+        }
+        .checklist h3 {
+            font-size: 1.8rem;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .checklist ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .checklist li {
+            background: white;
+            margin: 10px 0;
+            padding: 12px 20px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 0 #9ab791;
+        }
+        .footnote {
+            font-size: 0.95rem;
+            text-align: center;
+            margin-top: 25px;
+            opacity: 0.8;
+        }
+        hr {
+            border: 1px solid #b9d2f0;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>
+            <span>🌐</span> Я и интернет
+        </h1>
+        <div class="subhead">
+            📌 Интерактивный опросник для родителей четвероклассников · честно, тепло, без запугиваний
+        </div>
+
+        <!-- Часть 1: Разминка -->
+        <div class="part">
+            <div class="part-header">
+                🧩 Разминка «Цифровой портрет» <span>3 вопроса</span>
+            </div>
+
+            <div class="question-card">
+                <div class="q-title"><span class="q-num">1</span> В каком возрасте ваш ребёнок начал пользоваться интернетом самостоятельно?</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="q1" value="A"> <span class="option-text">До 7 лет — с первого класса или раньше</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="B"> <span class="option-text">В 7–8 лет (1–2 класс)</span></label>
+                    <label class="option-item"><input type="radio" name="q1" value="C"> <span class="option-text">После 9 лет (недавно, под контролем)</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-title"><span class="q-num">2</span> Сколько времени в будни ребёнок проводит в интернете (примерно)?</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="q2" value="A"> <span class="option-text">Менее 1 часа</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="B"> <span class="option-text">1–2 часа</span></label>
+                    <label class="option-item"><input type="radio" name="q2" value="C"> <span class="option-text">Более 2–3 часов</span></label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-title"><span class="q-num">3</span> Какие цели преобладают у ребёнка в сети?</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="q3" value="A"> <span class="option-text">Учёба, поиск материалов для школы</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="B"> <span class="option-text">Игры, развлечения, видео (YouTube, TikTok)</span></label>
+                    <label class="option-item"><input type="radio" name="q3" value="C"> <span class="option-text">Общение с друзьями (мессенджеры, соцсети)</span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Часть 2: Кейс-ситуации -->
+        <div class="part">
+            <div class="part-header">
+                🤔 Кейс-ситуации «А что, если...?» <span>4 ситуации</span>
+            </div>
+
+            <!-- Кейс 1 -->
+            <div class="case-block">
+                <div class="case-title">📱 Ситуация 1</div>
+                <div class="case-desc">«Мне уже 10 лет, у всех в классе есть TikTok, а у меня нет! Можно завести аккаунт?» — просит ребёнок.</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="case1" value="A"> <span class="option-text">А: Категорически отказать, соцсети до 13+ лет под запретом</span></label>
+                    <label class="option-item"><input type="radio" name="case1" value="B"> <span class="option-text">Б: Разрешить, но не вникать — пусть разбирается сам</span></label>
+                    <label class="option-item"><input type="radio" name="case1" value="C"> <span class="option-text">В: Обсудить риски, завести вместе и настроить родительский контроль</span></label>
+                </div>
+            </div>
+
+            <!-- Кейс 2 -->
+            <div class="case-block">
+                <div class="case-title">😨 Ситуация 2</div>
+                <div class="case-desc">Ребёнок случайно наткнулся на пугающий контент (жестокие видео/страшные картинки) и прибежал к вам расстроенный.</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="case2" value="A"> <span class="option-text">А: Запретить интернет на неделю и включить строгий фильтр</span></label>
+                    <label class="option-item"><input type="radio" name="case2" value="B"> <span class="option-text">Б: Сказать «не обращай внимания, всякое бывает»</span></label>
+                    <label class="option-item"><input type="radio" name="case2" value="C"> <span class="option-text">В: Успокоить, объяснить, что такое встречается, вместе заблокировать источник</span></label>
+                </div>
+            </div>
+
+            <!-- Кейс 3 -->
+            <div class="case-block">
+                <div class="case-title">👾 Ситуация 3</div>
+                <div class="case-desc">В онлайн-игре новый друг (взрослый) просит прислать фото, имя, школу, где учится.</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="case3" value="A"> <span class="option-text">А: Немедленно удалить игру и проверить все устройства</span></label>
+                    <label class="option-item"><input type="radio" name="case3" value="B"> <span class="option-text">Б: Ребёнок сам должен учиться отличать опасность, не вмешиваться</span></label>
+                    <label class="option-item"><input type="radio" name="case3" value="C"> <span class="option-text">В: Объяснить, почему нельзя делиться личным, и вместе пожаловаться на игрока</span></label>
+                </div>
+            </div>
+
+            <!-- Кейс 4 -->
+            <div class="case-block">
+                <div class="case-title">💎 Ситуация 4</div>
+                <div class="case-desc">Ребёнок хочет скачать платную игру (или сделать донат) с вашей карты, не спрашивая.</div>
+                <div class="options">
+                    <label class="option-item"><input type="radio" name="case4" value="A"> <span class="option-text">А: Жёсткий разговор, смена паролей, запрет на «платёжки»</span></label>
+                    <label class="option-item"><input type="radio" name="case4" value="B"> <span class="option-text">Б: Ладно, купить, но потом объяснить про деньги</span></label>
+                    <label class="option-item"><input type="radio" name="case4" value="C"> <span class="option-text">В: Обсудить семейный бюджет, вместе выбрать игру и подключить уведомления о тратах</span></label>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 10px;">
+                <button class="btn-reveal" onclick="showResultType()">✨ Узнать свой типаж цифрового родителя</button>
+            </div>
+
+            <!-- Часть 3: Типы и обратная связь (скрыто до клика) -->
+            <div id="resultBlock" style="display: none; margin-top: 30px; background: #f4f9ff; border-radius: 36px; padding: 25px;">
+                <h3 style="font-size: 1.9rem; margin-bottom: 15px;">📋 Ваш родительский профиль</h3>
+                <div id="profileMessage" style="font-size: 1.2rem; background: white; padding: 15px; border-radius: 30px;"> </div>
+                <div class="result-types">
+                    <div class="type-card strand" id="typeA">
+                        <h4>🛡️ Цифровой страж</h4>
+                        <p>Вы склонны к строгим запретам и контролю. Это даёт безопасность, но иногда ограничивает самостоятельность. Постарайтесь иногда заменять запрет разговором — ребёнок будет доверять вам свои страхи.</p>
+                    </div>
+                    <div class="type-card observer" id="typeB">
+                        <h4>👀 Свободный наблюдатель</h4>
+                        <p>Вы верите в самостоятельность ребёнка. Это отлично, но в 4 классе всё же нужно мягко интересоваться его цифровой жизнью. Дружеское участие убережёт от многих ошибок.</p>
+                    </div>
+                    <div class="type-card mentor" id="typeC">
+                        <h4>🧭 Цифровой наставник</h4>
+                        <p>Вы выбираете диалог и совместные решения. Ребёнок учится у вас осознанности. Продолжайте обсуждать ситуации — это лучший фундамент безопасности.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-style: italic;">👆 Это примерные ориентиры. В реальности мы сочетаем разные стратегии — главное оставаться в контакте.</p>
+            </div>
+        </div>
+
+        <!-- Чек-лист для семейного разговора -->
+        <div class="checklist">
+            <h3>✅ Чек-лист · 5 вопросов ребёнку сегодня</h3>
+            <ul>
+                <li><span style="background:#bfe2b5; border-radius:30px; padding:5px 14px;">1</span> Что интересного/смешного ты сегодня видел в интернете?</li>
+                <li><span style="background:#bfe2b5; border-radius:30px; padding:5px 14px;">2</span> С кем ты общался в играх или мессенджерах?</li>
+                <li><span style="background:#bfe2b5; border-radius:30px; padding:5px 14px;">3</span> Случалось ли что-то, что тебя удивило или смутило?</li>
+                <li><span style="background:#bfe2b5; border-radius:30px; padding:5px 14px;">4</span> Какую новую игру или приложение хочешь показать?</li>
+                <li><span style="background:#bfe2b5; border-radius:30px; padding:5px 14px;">5</span> Знаешь ли ты, что делать, если кто-то просит секрет или фото?</li>
+            </ul>
+        </div>
+
+        <!-- маленький итог -->
+        <hr>
+        <div class="footnote">
+            💬 Этот опросник — приглашение к разговору, а не диагноз. Самое важное, что вы рядом.
+        </div>
+    </div>
+
+    <script>
+        function showResultType() {
+            // собираем ответы из частей 1 и 2 (для демонстрации — усреднённый типаж)
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const c1 = document.querySelector('input[name="case1"]:checked');
+            const c2 = document.querySelector('input[name="case2"]:checked');
+            const c3 = document.querySelector('input[name="case3"]:checked');
+            const c4 = document.querySelector('input[name="case4"]:checked');
+
+            let countA = 0, countB = 0, countC = 0;
+
+            function countIf(checked, val) {
+                if (checked && checked.value === 'A') countA++;
+                else if (checked && checked.value === 'B') countB++;
+                else if (checked && checked.value === 'C') countC++;
+            }
+
+            countIf(q1); countIf(q2); countIf(q3);
+            countIf(c1); countIf(c2); countIf(c3); countIf(c4);
+
+            // определение доминирующего типа
+            let max = Math.max(countA, countB, countC);
+            let profileText = '';
+            if (max === 0) { profileText = '👋 Вы пока не выбрали ответы, но можете ознакомиться с типажами ниже.'; }
+            else if (countA >= countB && countA >= countC) profileText = '🛡️ Чаще всего вы выбирали стратегию «Стража». Ознакомьтесь с описанием ниже — это про защиту и контроль.';
+            else if (countB >= countA && countB >= countC) profileText = '👀 Похоже, вы ближе к «Свободному наблюдателю». Посмотрите советы, чтобы сохранить баланс.';
+            else profileText = '🧭 У вас преобладает подход «Наставника». Так держать! Но и другие стратегии могут быть полезны.';
+
+            document.getElementById('profileMessage').innerText = profileText;
+            document.getElementById('resultBlock').style.display = 'block';
+
+            // подсветить карточки (необязательно)
+        }
+    </script>
+</body>
+</html>
